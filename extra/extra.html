@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+            color: #38bdf8;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: #94a3b8;
+        }
+
+        button {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        pre {
+            margin-top: 1.5rem;
+            background: #020617;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            color: #22c55e;
+            border: 1px solid #1e293b;
+        }
+
+        .loading {
+            color: #facc15;
+        }
+
+        .error {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hello, World!</h1>
+        <p>This is a basic HTML page.</p>
+
+        <button onclick="callService()">Call API</button>
+        <pre id="result">Waiting for request...</pre>
+    </div>
+
+    <script>
+    async function callService() {
+      const resultEl = document.getElementById("result");
+      resultEl.textContent = "Loading...";
+      resultEl.className = "loading";
+
+      try {
+        const res = await fetch("http://20.150.139.70:3000", {method: "POST"});
+        const text = await res.text();
+        resultEl.textContent = text;
+        resultEl.className = "";
+      } catch (err) {
+        resultEl.textContent = "Error: " + err.message;
+        resultEl.className = "error";
+      }
+    }
+    </script>
+
+</body>
+</html>
